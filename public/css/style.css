@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+
+* {
+    padding: 0px;
+    margin: 0px;
+    font-family: 'VT323';
+    font-size: large;
+
+}
+
+.titleDiv {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    transform: translate(-50%,-50%);
+
+}
+
+.title {
+    font-size: 50px;
+}
+
+.title2 {
+    font-size: 30px;
+}
+
+
+body {
+    height: 100vh;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mainBtns {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 250px;
+    width: 500px;
+    
+}
+
+.mainMenuBtn {
+    border: 1px solid white;
+    border-radius: 5px;
+    width: 300px;
+    height: 40px;
+    margin-top: 30px;
+    background-color: brown;
+    transition: width 1s ease;
+
+}
+
+.mainMenuBtn:hover {
+    cursor:pointer;
+    width: 250px;
+
+
+}
+
+.playBtn, .lbBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+.playBtn:hover, .lbBtn:hover {
+    border-radius: 50px;
+    height: 40px;
+    width: 120px;
+}
+
+.playText, .lbText {
+    display: block;
+    color:white;
+
+}
+
+.playIcon, .lbIcon {
+    display: none;
+    color:white;
+    height: 35px;
+    width: 35px;
+}
+
+
+
+footer {
+    position: fixed;
+    bottom: 0px;
+    height: 10vh;
+    width: 99vw;
+    display: flex;
+    justify-content: flex-end;
+
+
+}
+
+.footerBtn {
+    height: 35px;
+    width: 100px;
+    margin:20px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: darkred;
+    border: 1px solid white;
+    color:white;
+}
+
+.footerBtn:hover {
+    cursor: pointer;
+    background-color: rgb(62, 7, 213);
+}
+
+
+
+.updateBtn {
+    position: fixed;
+    top:10px;
+    left:10px;
+    height: 35px;
+    width: 35px;
+    margin-left:20px;
+    border-radius: 50px;
+    background-color: rgb(4, 70, 175);
+    border: 1px solid white;
+    display: flex;
+    /* justify-content: center; */
+    align-items: center;
+    transition: background-color 0.5s ease, width 1s ease;
+}
+
+.updateBtn:hover {
+    cursor: pointer;
+    border: 1.5px solid white;
+    background-color: darkred;
+    width: 100px;
+}
+
+.updateSvg {
+    color:black;
+    height: 25px;
+    width: 25px;
+    margin: 5px;
+    transition: transform 1s ease;
+}
+
+.updateSvg:hover {
+    transform: rotate(180deg);
+    color:white;
+}
+
+.updateVersion {
+    display:none;
+    color:white;
+    font-family: monospace;
+    font-size: medium;
+}
+
+.logText, .createText {
+    position: absolute;
+    top: 15px;
+}
+
+.createText {
+    display: none;
+}
+
+
+.logDiv {
+    position: fixed;
+    border: 1px solid white;
+    height: 60vh;
+    width: 60vw;
+    background-color: rgb(58, 58, 58);
+    top: 12vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.logNameInput, .logPassInput, .createNameInput, .createPassInput {
+    height: 30px;
+    width: 50%;
+    margin: 10px;
+    text-align: center;
+    border: 2px solid black;
+    border-radius: 10px;
+
+}
+
+.createNameInput, .createPassInput {
+    display: none;
+}
+
+.cancelLogBtn {
+    height: 25px;
+    width: 25px;
+    border: 1px solid black;
+    border-radius: 50px;
+    background-color: red;
+    position: absolute;
+    top:10px;
+    right: 10px;
+}
+
+.cancelLogBtn:hover {
+    cursor: pointer;
+    color:white;
+    border: 1px solid white;
+}
+
+.bottomDiv {
+    display: flex;
+    border: 1px solid yellow;
+    width:250px;
+
+}
+
+.confirmCreatebtn {
+    display:none;
+}
+
+.newAccLink, .confirmLogBtn, .confirmCreatebtn, .backtoLogIn {
+    width: 130px;
+    margin: 10px;
+    
+}
+
+.confirmLogBtn:hover, .confirmCreatebtn:hover {
+    cursor:pointer;
+    background-color: lime;
+    border: 1px solid black;
+    border-radius: 5px;
+
+}
+
+.confirmCreatebtn:hover {
+    background-color: rgb(22, 229, 4);
+}
+
+.backtoLogIn{
+    display:none;
+    padding: 2px;
+}
+
+.newAccLink:hover, .backtoLogIn:hover {
+    cursor:pointer;
+    background-color: rgb(188, 2, 2);
+    border: 1px solid black;
+    border-radius: 5px;
+
+}

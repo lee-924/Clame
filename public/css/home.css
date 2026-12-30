@@ -1,0 +1,492 @@
+@import url('https://fonts.googleapis.com/css2?family=Rouge+Script&family=VT323&display=swap');
+
+
+
+* {
+    padding: 0px;
+    margin: 0px;
+    font-family: 'VT323';
+}
+
+body {
+    background-color: black;
+
+}
+
+
+
+.autoSave {
+    display:none;
+    color: darkred;
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+}
+
+.userName {
+    color:white;
+    position: absolute;
+    top:50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+
+.allBtns {
+    width: 98vw;
+    padding: 5px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.coinDiv {
+    color: white;
+    position: absolute;
+    top:50%;
+    left: 60px;
+    transform: translate(-50%,-50%);
+
+
+}
+
+.coinSvg {
+    color: white;
+    height: 25px;
+    width: 25px;
+
+    
+}
+
+.upgradeBtnDiv, .customizeBtnDiv, .settingBtnDiv, .leaderboardBtnDiv{
+    color:white;
+    border: 1px solid white;
+    border-radius: 50px;
+    height: 35px;
+    width: 35px;
+    margin: 10px;
+    padding: 2px;
+    display: flex;
+    text-align: left;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: background-color 0.5s ease, width 0.5s ease;
+}
+
+.upgradeBtnDiv:hover, .customizeBtnDiv:hover, .settingBtnDiv:hover, .leaderboardBtnDiv:hover {
+    border:1.5px solid white;
+    cursor: pointer;
+    width: 100px;
+    
+
+}
+
+.settingBtnDiv:hover {
+    background-color: rgb(88, 84, 75);
+
+}
+
+.upgradeBtnDiv:hover {
+    background-color: rgb(234, 75, 11);
+
+}
+
+.customizeBtnDiv:hover {
+    background-color: blue;
+
+}
+
+.leaderboardBtnDiv:hover {
+    background-color: rgb(41, 226, 12);
+
+}
+
+.upgradeBtn, .customizeBtn, .settingBtn, .leaderboardBtn {
+    color: white;
+    height: 25px;
+    width: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-left: 5px;
+}
+
+.upText, .cmText, .stText, .lbText {
+    color:white;
+    display: none;
+}
+
+
+.addCounter {
+    display: none;
+    color: lime;
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+
+.countDiv {
+    position: fixed;
+    top:50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.clickObj {
+    background-color: red;
+    border-radius: 50%;
+    height: 100px;
+    width: 100px;
+}
+
+.clickObj:hover {
+    cursor: pointer;
+    border: 1px solid white;
+}
+
+.count {
+    margin-bottom: 20px;
+    color: white;
+    font-weight: 0;
+    font-size: large;
+
+}
+
+/* Upgrades div */
+
+.upgradesDiv, .customizesDiv, .settingsDiv {
+    display: none;
+    position: fixed ;
+    top:40%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    height: 60vh;
+    width:60vw;
+    background-color: rgb(32, 31, 31);
+    border: 1px solid white;
+    border-radius: 10px;
+    overflow: hidden;
+
+}
+
+.upgCancelBtn, .cuzCancelBtn, .setCancelBtn {
+    border: 1px solid white;
+    color:white;
+    border-radius: 50px;
+    margin: 5px;
+    height: 20px;
+    width: 20px;
+    background-color: rgb(251, 20, 20);
+    position: fixed;
+    top:10px;
+    right: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.upgCancelBtn:hover , .cuzCancelBtn:hover, .setCancelBtn:hover {
+    border: 1.5px solid white;
+    cursor: pointer;
+}
+
+/* Customizes div inside */
+
+.cDiv {
+    margin-top: 80px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.colorDiv {
+    border: 1px solid rgb(177, 177, 177);
+    border-radius: 10px;
+    background-color: rgb(42, 23, 23);
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color:white;
+    margin: 10px;
+
+
+}
+
+.colorDiv:hover {
+    cursor:pointer;
+    border: 1.5px solid rgb(177, 177, 177);
+}
+
+.colorBtn {
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    margin: 10px;
+    border: 1px solid white;
+
+}
+
+.lm {
+    background-color: lime;
+}
+.mt {
+    background-color: magenta;
+}
+.og {
+    background-color: orange;
+}
+.bl {
+    background-color: blue;
+}
+
+/* UPGRADES */
+
+.upgradeChoiceDiv {
+    margin-top: 10px;
+    height: 10%;
+    width: 90%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    
+}
+
+.upgradeChoiceBtn {
+    margin-left: 20px;
+    height: 25px;
+    width: 100px;
+    background-color: black;
+    color: white;
+    border: 1px solid white;
+    border-radius: 5px;
+
+}
+
+.upgradeChoiceBtn:hover {
+    cursor:pointer;
+    background-color:#201f1f;
+    border-bottom: transparent;
+    border-radius: 5px 5px 0px 0px;
+
+}
+
+.upgradeMainChoiceDiv {
+    margin: 0px;
+    padding:0px;
+    height: 80%;
+    width: 100%;
+}
+
+.autoBtn {
+    border-radius: 5px 5px 0px 0px;
+    border-bottom: transparent;
+    background-color: #201f1f;
+
+}
+
+
+
+
+.auto2, .auto5, .auto10 {
+    position: relative;
+}
+
+
+.tracker, .mtracker {
+    border: 1px solid white;
+    border-radius: 5px;
+    padding: 10px;
+    color:White;
+    position: fixed;
+    top: 40%;
+    transform: translate(0,-50%);
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.tracker {
+    left: 20px
+}
+
+.mtracker {
+    right: 20px;
+}
+
+.autoCounter2, .autoCounter5, .autoCounter10, .mCounter2, .mCounter5, .mCounter10 {
+    border: 1px solid white;
+    color:red;
+    padding: 5px;
+    width: 150px;
+    height: 20px;
+    margin: 10px;
+    font-size: large;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.buy2, .buy5 ,.buy10, .mbuy2, .mbuy5, .mbuy10 {
+    width: 40%;
+    height: 25px;
+    background-color: darkred;
+    border: 1px solid white;
+    margin-top: 10px;
+    border-radius: 5px;
+    color:white;
+}
+
+.buy2:hover, .buy5:hover, .buy10:hover, .mbuy2:hover, .mbuy5:hover, .mbuy10:hover  {
+    cursor:pointer;
+    background-color: lime;
+    color:black;
+}
+
+
+.autoDiv {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.manualDiv {
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.multiplierDiv {
+    height: 200px;
+    width: 130px;
+    background-color: black;
+    margin:0px 0px 20px 20px;
+    border-radius: 5px;
+    border: 1px solid white;
+    transition: background-color 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color:white;
+    text-align: center;
+    font-size: small;
+
+}
+
+.multiplierDiv:hover {
+    cursor: pointer;
+    border: 1.5px solid white;
+}
+
+
+/* SETTINGS */
+
+.mainMenuBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    background-color: blue;
+    height: 20px;
+    width: 50%;
+    border: 1px solid white;
+    border-radius: 5px;
+    color:white;
+    transition: background-color 1s ease, width 1s ease;
+
+}
+
+.mainMenuBtn:hover {
+    cursor:pointer;
+    background-color: red;
+    color: black;
+    width: 80%;
+
+}
+
+.setBtns {
+    margin-top: 20px;
+    padding-left: 20px;
+    width: 85%;
+    height: 70%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    color:white;
+
+}
+
+.soundBtn   , .ntgBtn {
+    background-color: white;
+    border: 1px solid rgb(0, 0, 0);
+    color:rgb(0, 0, 0);
+    height: 20px;
+    width: 100px;
+    border-radius: 5px;
+    margin: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+.ntgBtn{
+    width: 200px;
+}
+
+.soundBtn:hover , .ntgBtn:hover {
+    cursor:pointer;
+    background-color: black;
+    color:white;
+    border:1px solid white;
+}
+
+.save {
+    background-color: rgb(9, 231, 106);
+    border: 1px solid white;
+    height: 20px;
+    width: 100px;
+    border-radius: 5px;
+    margin: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: width 1s ease;
+
+}
+
+.save:hover {
+    width: 130px;
+    cursor: pointer;
+    background-color: red;
+    color: black;
+
+}
+
+.saveText {
+    color: white;
+}
+
+.checkmark {
+    display: none;
+    color: white;
+    height: 20px;
+    width: 20px;
+    margin-left: 10px;
+}
+
+

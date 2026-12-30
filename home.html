@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clame: The Click Game</title>
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body>
+    <div class="addCounter"></div>
+    <div class="countDiv">
+      <div class="count">0</div>
+      <div class="clickObj"></div>
+    </div>
+
+    <div class="autoSave">Auto Saving...</div>
+
+    <div class="tracker">
+      <p>- Auto Upgrades -</p>
+      <div class="autoCounter2">+2 Upgrade: Off</div>
+      <div class="autoCounter5">+5 Upgrade: Off</div>
+      <div class="autoCounter10">+10 Upgrade: Off</div>
+    </div>
+
+    <div class="mtracker">
+      <p>- Manual Upgrades -</p>
+      <div class="mCounter2">+2 Upgrade: Off</div>
+      <div class="mCounter5">+5 Upgrade: Off</div>
+      <div class="mCounter10">+10 Upgrade: Off</div>
+    </div>
+
+    <div class="allBtns">
+      <p class="userName"></p>
+      <div class="coinDiv">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.0"
+          stroke="currentColor"
+          class="size-6 coinSvg"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"
+          />
+        </svg>
+        <div class="coin">coins: 1</div>
+        <div class="super coin">super coins: 0</div>
+      </div>
+
+      <div class="settingBtnDiv btnDiv">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.0"
+          stroke="currentColor"
+          class="size-6 settingBtn"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 0 1 1.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.559.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.929.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 0 1-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 0 1-.12-1.45l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.526-.738a1.125 1.125 0 0 1 .12-1.45l.773-.773a1.125 1.125 0 0 1 1.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894Z"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+          />
+        </svg>
+        <span class="stText btnText">Settings</span>
+      </div>
+      <div class="upgradeBtnDiv btnDiv">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.0"
+          stroke="currentColor"
+          class="size-6 upgradeBtn"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 13.5V3.75m0 9.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 3.75V16.5m12-3V3.75m0 9.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 3.75V16.5m-6-9V3.75m0 3.75a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m0 9.75V10.5"
+          />
+        </svg>
+        <span class="upText btnText">Upgrades</span>
+      </div>
+
+      <div class="customizeBtnDiv btnDiv">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.0"
+          stroke="currentColor"
+          class="size-6, customizeBtn"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15.042 21.672 13.684 16.6m0 0-2.51 2.225.569-9.47 5.227 7.917-3.286-.672Zm-7.518-.267A8.25 8.25 0 1 1 20.25 10.5M8.288 14.212A5.25 5.25 0 1 1 17.25 10.5"
+          />
+        </svg>
+        <span class="cmText btnText">Customize</span>
+      </div>
+
+      <div class="leaderboardBtnDiv btnDiv">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.1"
+          stroke="currentColor"
+          class="size-6 leaderboardBtn"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
+          />
+        </svg>
+        <span class="lbText">Leaderboard</span>
+      </div>
+    </div>
+
+    <div class="upgradesDiv">
+      <div class="upgradeChoiceDiv">
+        <button class="autoBtn upgradeChoiceBtn">Auto clicker</button>
+        <button class="manualBtn upgradeChoiceBtn">Manual clicker</button>
+      </div>
+      <div class="autoDiv upgradeMainChoiceDiv">
+        <div class="auto2 multiplierDiv">
+          <button class="colorBtn">
+            <p class="plusTwo">+2</p>
+          </button>
+          <p>500 coins</p>
+          <p>+2 Every second</p>
+          <button class="buy2">Buy</button>
+        </div>
+        <div class="auto5 multiplierDiv">
+          <button class="colorBtn">
+            <p class="plusFive">+5</p>
+          </button>
+          <p>1000 coins</p>
+          <p>+5 Every second</p>
+          <button class="buy5">Buy</button>
+        </div>
+        <div class="auto10 multiplierDiv">
+          <button class="colorBtn">
+            <p class="plusTen">+10</p>
+          </button>
+          <p>2000 coins</p>
+          <p>+10 Every second</p>
+          <button class="buy10">Buy</button>
+        </div>
+      </div>
+
+      <div class="manualDiv upgradeMainChoiceDiv">
+        <div class="multiplierDiv">
+          <button class="colorBtn">x2</button>
+          <p>1000 coins</p>
+          <p>Adds two clicks</p>
+          <button class="mbuy2">buy</button>
+        </div>
+        <div class="multiplierDiv">
+          <button class="colorBtn">x5</button>
+          <p>2000 coins</p>
+          <p>Adds 5 clicks</p>
+          <button class="mbuy5">buy</button>
+        </div>
+        <div class="multiplierDiv">
+          <button class="colorBtn">x10</button>
+          <p>5000 coins</p>
+          <p>Adds 10 clicks</p>
+          <button class="mbuy10">buy</button>
+        </div>
+      </div>
+      <button class="upgCancelBtn">X</button>
+    </div>
+
+    <div class="customizesDiv">
+      <div class="cDiv">
+        <div class="colorDiv orange">
+          <button class="colorBtn og"></button>
+          <p>orange</p>
+          <p>500 clicks</p>
+        </div>
+        <div class="colorDiv lime">
+          <button class="colorBtn lm"></button>
+          <p>lime</p>
+          <p>1000 clicks</p>
+        </div>
+
+        <div class="colorDiv blue">
+          <button class="colorBtn bl"></button>
+          <p>blue</p>
+          <p>5000 clicks</p>
+        </div>
+        <div class="colorDiv magenta">
+          <button class="colorBtn mt"></button>
+          <p>magenta</p>
+          <p>10,000 clicks</p>
+        </div>
+
+        <button class="cuzCancelBtn">X</button>
+      </div>
+    </div>
+
+    <div class="settingsDiv">
+      <div class="setBtns">
+        <p>sound button coming soon:</p>
+        <button class="soundBtn">sound</button>
+        <p>this button going soon:</p>
+        <button class="ntgBtn">The Infamous Nothing Btn</button>
+        <p>save your progress or else you wasted 3 mins for no reason</p>
+        <div class="save">
+          <p class="saveText">Update & Save</p>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="size-6 checkmark"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"
+            />
+          </svg>
+        </div>
+      </div>
+      <div class="mainMenuBtn">Back to Main Menu</div>
+      <button class="setCancelBtn">X</button>
+    </div>
+  </body>
+  <audio preload="auto" class="hoverBtn" src="audio/hoverBtn.wav"></audio>
+  <audio src="audio/clickBtn.wav"></audio>
+  <script src="js/home.js"></script>
+</html>

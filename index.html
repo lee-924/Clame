@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clame</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="titleDiv">
+      <h1 class="title">Clame</h1>
+      <h1 class="title2">The Lame Clicking Game</h1>
+    </div>
+
+    <button class="updateBtn">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.0"
+        stroke="currentColor"
+        class="size-6 updateSvg"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
+        />
+      </svg>
+      <span class="updateVersion"> v: 1.0</span>
+    </button>
+    <div class="mainBtns">
+      <button class="mainMenuBtn playBtn">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.0"
+          stroke="currentColor"
+          class="size-6 playIcon"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z"
+          />
+        </svg>
+
+        <p class="playText">Play</p>
+      </button>
+      <button class="mainMenuBtn lbBtn">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.0"
+          stroke="currentColor"
+          class="size-6 lbIcon"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
+          />
+        </svg>
+
+        <p class="lbText">LeaderBoard</p>
+      </button>
+    </div>
+
+    <div class="logDiv">
+      <button class="cancelLogBtn">X</button>
+      <p class="logText">Log In</p>
+      <input class="logNameInput" type="text " placeholder="Name" />
+      <input class="logPassInput" type="text" placeholder="Password" />
+
+      <p class="createText">Create New Account</p>
+      <input class="createNameInput" type="text " placeholder="New Name" />
+      <input class="createPassInput" type="text" placeholder=" New Password" />
+
+      <div class="bottomDiv">
+        <button class="newAccLink">Create New Account</button>
+        <button class="backtoLogIn">Back to Log In</button>
+        <button class="confirmLogBtn">Confirm</button>
+        <button class="confirmCreatebtn">confirm new acc</button>
+      </div>
+    </div>
+    <footer>
+      <button class="footerBtn aboutBtn">About</button>
+      <button class="footerBtn feedbackBtn">Feedback</button>
+    </footer>
+  </body>
+  <script src="js/script.js"></script>
+</html>
