@@ -225,7 +225,6 @@ footer {
 
 .bottomDiv {
     display: flex;
-    border: 1px solid yellow;
     width:250px;
 
 }
