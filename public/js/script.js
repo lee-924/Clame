@@ -32,6 +32,7 @@ async function checkAcc(name,pass) {
 async function addProfile(name,password) {
     let coins = 0;
     let ballColor = 'red'
+    let highScore = 0
     let autoUpgrade = [{
         levelOne: false,
         levelTwo: false,
@@ -45,7 +46,7 @@ async function addProfile(name,password) {
     const res = await fetch("/api/profile", {
         method: "POST",
         headers: { "Content-Type":"application/json"},
-        body: JSON.stringify({name,password,coins,ballColor,autoUpgrade,manualUpgrade})
+        body: JSON.stringify({name,password,coins,ballColor,highScore,autoUpgrade,manualUpgrade})
     })
     const created = await res.json()
     return created
@@ -204,17 +205,17 @@ backtoLogIn.addEventListener('click', () => {
 
 let updateBtn = document.querySelector('.updateBtn')
 let updateVersion = document.querySelector('.updateVersion')
+let updYap = document.querySelector('.updYap')
+let updateSvg = document.querySelector('.updateSvg')
 
 updateBtn.addEventListener('mouseenter', () => {
-    setTimeout(() => {
-        updateVersion.style.display = 'block'
-    },500)
+        updateSvg.style.transform = 'rotate(180deg)'
 
 
 })
 
 updateBtn.addEventListener('mouseleave', () => {
-    updateVersion.style.display = 'none'
+    updateSvg.style.transform = 'rotate(-180deg)'
 
 })
 
@@ -227,4 +228,14 @@ feedbackBtn.addEventListener('click', () => {
 
 lbBtn.addEventListener('click', () => {
     window.location.href = '/leaderboard'
+})
+
+let aboutBtn = document.querySelector('.aboutBtn')
+
+aboutBtn.addEventListener('mouseenter', () => {
+    aboutBtn.innerHTML = 'Coming soon'
+})
+
+aboutBtn.addEventListener('mouseleave', () => {
+    aboutBtn.innerHTML = 'About'
 })

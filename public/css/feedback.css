@@ -5,22 +5,36 @@
 
 body {
     background-color: rgb(29, 2, 53);
+    height: 200vh;
+    width: 90vw;
+}
+
+header {
+    width: 98vw;
+    height: 20vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+main {
+    height: 200vh;
+    width: 98vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
 }
 
 .title {
-    position: fixed;
-    left: 50%;
-    top: 50px;
     color:white;
-    transform: translate(-50%,-50%);
+    width: 500px;
+    text-align: center;
 }
 
 .feedDiv {
-    position: fixed;
-
-    top: 50%;
-    left:50%;
-    transform: translate(-50%,-50%);
+    margin-top: 50px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -102,4 +116,35 @@ body {
     height: 30px;
     width: 30px;
     color: white;
+}
+
+table {
+    margin-top: 100px;
+    border: 2px solid white;
+    width: 80vw;
+
+}
+
+tr, td {
+    text-align: left;
+    border: 1px solid black;
+    color:white;
+    padding: 5px;
+
+}
+
+th {
+    text-align: center;
+    padding: 5px;
+    border: 1px solid white;
+
+}
+
+.status {
+    color:red;
+    text-align: center;
+}
+
+#s1, #s3, #s4, #s5 {
+    color:lime
 }

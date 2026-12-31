@@ -3,10 +3,11 @@ let userName = document.querySelector('.name')
 let complain = document.querySelector('.complain')
 
 async function sendFeed(name, complain) {
-    const res = await fetch('/api/feedback', {
+    let status = 'unchecked'
+    const res = await fetch('/post/feedback', {
         method: 'POST',
         headers: {"Content-Type":"application/json"},
-        body: JSON.stringify({name,complain})
+        body: JSON.stringify({name,complain,status})
 
     })
     const created = await res.json()
@@ -14,11 +15,45 @@ async function sendFeed(name, complain) {
 
 }
 
+let tbody = document.querySelector('.tbody')
+
+async function getFeed() {
+    let res = await fetch('/get/feedback')
+    let feedbacks = await res.json()
+
+    let name = await feedbacks.map(n => n.name)
+    let feed = await feedbacks.map(n => n.complain)
+    let status = await feedbacks.map(n => n.status)
+
+    let v = 1
+
+    for (let i = 0; i<name.length; i++) {
+
+        tbody.innerHTML += `<tr>
+        <td>${v}</td>
+        <td>${name[i]}</td>
+         <td>${feed[i]}</td>
+         <td class='status' id='s${v}'>${status[i]}</td> </tr>`
+
+         v++
+    }
+
+
+
+}
+
+getFeed()
+
 
 let pText = document.querySelector('.pText')
 let checkmark = document.querySelector('.checkmark')
+let saveAudio = document.querySelector('.saveAudio')
 
 sendBtn.addEventListener('click', () => {
+
+    saveAudio.currentTime = 0
+    saveAudio.play()
+
     let n = userName.value
     let c = complain.value
 

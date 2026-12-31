@@ -77,3 +77,9 @@ tr:hover {
     background-color: limegreen;
 }
 
+.bllClr {
+    justify-self: center;
+    height: 15px;
+    width :15px;
+    border-radius: 50px;
+}
