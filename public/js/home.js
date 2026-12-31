@@ -19,6 +19,8 @@ async function data(acc) {
         let M5 = person.manualUpgrade[0].levelTwo
         let M10 = person.manualUpgrade[0].levelThree
 
+        globalThis.highScore = person.highScore
+
 
         let m = 0
         if (M2) {
@@ -50,7 +52,7 @@ async function data(acc) {
 
         if (person.coins) {
             count.innerHTML = person.coins
-            coin.innerHTML = "coins: "+ person.coins
+            coin.innerHTML = "clicks: "+ person.coins
             console.log(person.ballColor)
             clickObj.style.backgroundColor = person.ballColor
 
@@ -92,13 +94,24 @@ async function autoSave() {
     setTimeout(() => {
         autoSaveDiv.style.display = 'none'
     },3000)
+
+    let b = clickCount()
+    if (b<highScore) {
+        b = highScore
+
+    }
+    else {
+        b = clickCount()
+    }
+    console.log(b)
     await fetch('/post/autoSave', {
         method: 'POST',
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({
             name: acc,
             coins: clickCount(),
-            ballColor: clickObj.style.backgroundColor
+            ballColor: clickObj.style.backgroundColor,
+            highScore: b,
         })
     })
     
@@ -112,7 +125,11 @@ setInterval(() => {
 
 let leaderboardBtnDiv = document.querySelector('.leaderboardBtnDiv')
 leaderboardBtnDiv.addEventListener('click', () => {
-    window.location.href = '/leaderboard'
+    autoSave()
+    setTimeout(() => {
+        window.location.href = '/leaderboard'
+    },500)
+    
 })
 
 
@@ -205,7 +222,8 @@ clickObj.addEventListener('click', () => {
 /* All Buttons  */
 let upgradeBtnDiv = document.querySelector('.upgradeBtnDiv')
 let customizeBtnDiv = document.querySelector('.customizeBtnDiv')
-let settingBtnDiv = document.querySelector('.settingBtnDiv')
+let saveBtnDiv = document.querySelector('.saveBtnDiv')
+let homeBtnDiv = document.querySelector('.homeBtnDiv')
 
 let upgradeBtn = document.querySelector('.upgradeBtn')
 let customizeBtn = document.querySelector('.customizeBtn')
@@ -213,8 +231,9 @@ let customizeBtn = document.querySelector('.customizeBtn')
 
 let upText = document.querySelector('.upText')
 let cmText = document.querySelector('.cmText')
-let stText = document.querySelector('.stText')
+let svText = document.querySelector('.svText')
 let lbText = document.querySelector('.lbText')
+let hmText = document.querySelector('.hmText')
 
 let btnText = document.querySelectorAll('.btnText')
 let btnDiv = document.querySelectorAll('.btnDiv')
@@ -233,11 +252,14 @@ btnDiv.forEach((btn) => {
         else if (btn.classList[0]==='customizeBtnDiv') {
             cmText.style.display = 'block'
         }
-        else if (btn.classList[0]==='settingBtnDiv') {
-            stText.style.display = 'block'
+        else if (btn.classList[0]==='saveBtnDiv') {
+            svText.style.display = 'block'
         }
         else if (btn.classList[0]==='leaderboardBtnDiv') {
             lbText.style.display = 'block'
+        }
+        else if (btn.classList[0]==='homeBtnDiv') {
+            hmText.style.display = 'block'
         }
     })
 })
@@ -250,13 +272,26 @@ btnDiv.forEach((btn) => {
         else if (btn.classList[0]==='customizeBtnDiv') {
             cmText.style.display = 'none'
         }
-        else if (btn.classList[0]==='settingBtnDiv') {
-            stText.style.display = 'none'
+        else if (btn.classList[0]==='saveBtnDiv') {
+            svText.style.display = 'none'
         }
         else if (btn.classList[0]==='leaderboardBtnDiv') {
             lbText.style.display = 'none'
         }
+        else if (btn.classList[0]==='homeBtnDiv') {
+            hmText.style.display = 'none'
+        }
     })
+})
+
+/* back to main menu */
+
+homeBtnDiv.addEventListener('click', () => {
+    autoSave()
+    setTimeout(() => {
+        window.location.href = '/'
+    },1000)
+    
 })
 
 /* Upgrades */
@@ -379,23 +414,23 @@ colorDiv.forEach((btn) => {
 })
 
 
-/* Settings */
+/* SAVE BUTTON */
+let checkmark = document.querySelector('.checkmark')
+let saveBtn = document.querySelector('.saveBtn')
+let saveAudio = document.querySelector('.saveAudio') 
 
-let settingsDiv = document.querySelector('.settingsDiv')
-let setCancelBtn = document.querySelector('.setCancelBtn')
-
-settingBtnDiv.addEventListener('click', () => {
-    settingsDiv.style.display = 'block'
-})
-
-setCancelBtn.addEventListener('click', () => {
-    settingsDiv.style.display = 'none'
-})
-
-let mainMenuBtn = document.querySelector('.mainMenuBtn')
-
-mainMenuBtn.addEventListener('click', () => {
-    window.location.href = '/'
+saveBtnDiv.addEventListener('click', () => {
+    saveAudio.currentTime = 0;
+    saveAudio.play()
+    autoSave()
+    saveBtn.style.display = 'none'
+    checkmark.style.display = 'block'
+    saveBtnDiv.style.backgroundColor = 'lime'
+    setTimeout(() => {
+        saveBtnDiv.style.backgroundColor = 'black'
+        saveBtn.style.display = 'block'
+        checkmark.style.display = 'none'
+    },2000)
 })
 
 
@@ -476,9 +511,9 @@ function buy2upg(v) {
 
 buy2.addEventListener('click', () => {
     let c = clickCount()
-    if (c>500) {
-        centralCount(500,false) // coins
-        noOfClicks(500,false)  // +1 counter
+    if (c>1000) {
+        centralCount(1000,false) // coins
+        noOfClicks(1000,false)  // +1 counter
         buy2upg(true)
         upgradeBuy('auto','One')
     }
@@ -500,9 +535,9 @@ function buy5upg(v) {
 
 buy5.addEventListener('click', () => {
     let c = clickCount()
-    if (c>1000) {
-        centralCount(1000,false) // coins
-        noOfClicks(1000,false)  // +1 counter
+    if (c>5000) {
+        centralCount(5000,false) // coins
+        noOfClicks(5000,false)  // +1 counter
         buy5upg(true)
         upgradeBuy('auto','Two')
     }
@@ -524,9 +559,9 @@ function buy10upg(v) {
 
 buy10.addEventListener('click', () => {
     let c = clickCount()
-    if (c>2000) {
-        centralCount(2000,false) // coins
-        noOfClicks(2000,false)  // +1 counter
+    if (c>10000) {
+        centralCount(10000,false) // coins
+        noOfClicks(10000,false)  // +1 counter
         buy10upg(true)
         upgradeBuy('auto','Three')
     }
@@ -552,9 +587,9 @@ mbuy2.addEventListener('click', () => {
     mCounter2.style.color = 'lime'
     mCounter2.innerHTML = '+2 Upgrade: on'
     let v = clickCount()
-    if (v>1000) {
-        centralCount(1000,false) 
-        noOfClicks(1000,false) 
+    if (v>500) {
+        centralCount(500,false) 
+        noOfClicks(500,false) 
         upgradeBuy('manual','One')
 
         setTimeout(() => {
@@ -591,9 +626,9 @@ mbuy10.addEventListener('click', () => {
     mCounter10.style.color = 'lime'
     mCounter10.innerHTML = '+10 Upgrade: on'
     let v = clickCount()
-    if (v>5000) {
-        centralCount(5000,false) 
-        noOfClicks(5000,false) 
+    if (v>15000) {
+        centralCount(15000,false) 
+        noOfClicks(15000,false) 
         upgradeBuy('manual','Three')
         setTimeout(() => {
             window.location.reload()
@@ -604,32 +639,5 @@ mbuy10.addEventListener('click', () => {
 
 
 
-    /* SAVING PROGRESS */
-
-let save = document.querySelector('.save')
-let checkmark = document.querySelector('.checkmark')
-
-save.addEventListener('click', async () => {
-
-    let count = clickCount()
-    
-    let bc = clickObj.style.backgroundColor ;
-    await fetch('/api/save', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json'},
-        body: JSON.stringify({
-            name: acc,
-            coins: count,
-            ballColor: bc,
-        })
-    })
-
-    checkmark.style.display = 'block'
-    setTimeout(() => {
-        checkmark.style.display = 'none'
-    },1000)
-
-
-})
 
 

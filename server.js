@@ -56,15 +56,26 @@ app.get('/get/leaderboard', async (req,res) => {
     
 })
 
-app.post('/api/feedback', async (req,res) => {
+app.post('/post/feedback', async (req,res) => {
     try {
-        const {name,complain} = await req.body;
+        const {name,complain,status} = await req.body;
 
         const send = await feedSchema.create({
             name: req.body.name,
-            complain: req.body.complain
+            complain: req.body.complain,
+            status: req.body.status,
         });
         res.status(201).json(send)
+    }
+    catch (err) {
+        console.log(err)
+    }
+})
+
+app.get('/get/feedback', async (req,res) => {
+    try{
+        let feedbacks = await feedSchema.find() 
+        res.json(feedbacks)
     }
     catch (err) {
         console.log(err)
@@ -88,6 +99,7 @@ app.post('/api/profile', async (req,res) => {
             password: req.body.password,
             coins: req.body.coins,
             ballColor: req.body.ballColor,
+            highScore: req.body.highScore,
             autoUpgrade: req.body.autoUpgrade,
             manualUpgrade: req.body.manualUpgrade,
         });
@@ -121,24 +133,6 @@ app.get('/api/data', async (req,res) => {
     }
 })
 
-app.post('/api/save', async (req,res) => {
-    const {name,coins,ballColor} = req.body;
-
-    try {
-        await profileSchema.updateOne(
-            {name: name},
-            { $set: {
-                coins: Number(coins),
-                ballColor: ballColor}
-            },
-        )
-        
-            res.json({success: true})
-    }
-    catch (err) {
-        console.log(err)
-    }
-})
 
 app.post('/post/upgrade', async (req,res) => {
     const {name,mode,level,coins} = await req.body
@@ -156,13 +150,14 @@ app.post('/post/upgrade', async (req,res) => {
 })
 
 app.post('/post/autoSave', async (req,res) => {
-    const {name,coins,ballColor} = await req.body
+    const {name,coins,ballColor,highScore} = await req.body
     try {
         const save = await profileSchema.findOneAndUpdate(
             {name:name},
             {$set: {
                 coins: coins,
-                ballColor: ballColor
+                ballColor: ballColor,
+                highScore: highScore,
             }}
         )
     }

@@ -7,48 +7,62 @@
     <title>Complain box</title>
   </head>
   <body>
-    <h1 class="title">COMPLAINING PAGE</h1>
-    <button class="backHomeBtn">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="1.0"
-        stroke="currentColor"
-        class="size-6 homeSvg"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
-        />
-      </svg>
-    </button>
-    <div class="feedDiv">
-      <input placeholder="Name" type="text" class="name" />
-      <textarea
-        placeholder="yap here..."
-        type="textarea"
-        class="complain"
-      ></textarea>
-      <button class="sendBtn">
-        <p class="pText">Confirm & Send</p>
+    <header>
+      <h1 class="title">COMPLAINING PAGE</h1>
+      <button class="backHomeBtn">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
-          stroke-width="1.5"
+          stroke-width="1.0"
           stroke="currentColor"
-          class="size-6 checkmark"
+          class="size-6 homeSvg"
         >
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
-            d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+            d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
           />
         </svg>
       </button>
-    </div>
+    </header>
+    <main>
+      <div class="feedDiv">
+        <input placeholder="Name" type="text" class="name" />
+        <textarea
+          placeholder="yap here..."
+          type="textarea"
+          class="complain"
+        ></textarea>
+        <button class="sendBtn">
+          <p class="pText">Confirm & Send</p>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="size-6 checkmark"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+            />
+          </svg>
+        </button>
+      </div>
+      <table>
+        <thead>
+          <th>No.</th>
+          <th>Name</th>
+          <th>Yapping</th>
+          <th>Status</th>
+        </thead>
+        <tbody class="tbody"></tbody>
+      </table>
+    </main>
+    <audio preload="auto" class="saveAudio" src="audio/saveBtn.wav"></audio>
   </body>
   <script src="js/feedback.js"></script>
 </html>

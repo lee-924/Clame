@@ -46,31 +46,41 @@
             d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"
           />
         </svg>
-        <div class="coin">coins: 1</div>
-        <div class="super coin">super coins: 0</div>
+        <div class="coin">clicks: 1</div>
+        <div class="super coin">super clicks: 0</div>
       </div>
 
-      <div class="settingBtnDiv btnDiv">
+      <div class="saveBtnDiv btnDiv">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
-          stroke-width="1.0"
+          stroke-width="1.5"
           stroke="currentColor"
-          class="size-6 settingBtn"
+          class="size-6 saveBtn"
         >
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
-            d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 0 1 1.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.559.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.929.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 0 1-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 0 1-.12-1.45l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.526-.738a1.125 1.125 0 0 1 .12-1.45l.773-.773a1.125 1.125 0 0 1 1.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894Z"
+            d="M9 3.75H6.912a2.25 2.25 0 0 0-2.15 1.588L2.35 13.177a2.25 2.25 0 0 0-.1.661V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18v-4.162c0-.224-.034-.447-.1-.661L19.24 5.338a2.25 2.25 0 0 0-2.15-1.588H15M2.25 13.5h3.86a2.25 2.25 0 0 1 2.012 1.244l.256.512a2.25 2.25 0 0 0 2.013 1.244h3.218a2.25 2.25 0 0 0 2.013-1.244l.256-.512a2.25 2.25 0 0 1 2.013-1.244h3.859M12 3v8.25m0 0-3-3m3 3 3-3"
           />
+        </svg>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="size-6 checkmark"
+        >
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
-            d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+            d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
           />
         </svg>
-        <span class="stText btnText">Settings</span>
+
+        <pre class="svText btnText">  Save</pre>
       </div>
       <div class="upgradeBtnDiv btnDiv">
         <svg
@@ -125,6 +135,24 @@
         </svg>
         <span class="lbText">Leaderboard</span>
       </div>
+
+      <div class="homeBtnDiv btnDiv">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="size-6 homeBtn"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+          />
+        </svg>
+        <pre class="hmText"> Main menu</pre>
+      </div>
     </div>
 
     <div class="upgradesDiv">
@@ -137,7 +165,7 @@
           <button class="colorBtn">
             <p class="plusTwo">+2</p>
           </button>
-          <p>500 coins</p>
+          <p>1000 coins</p>
           <p>+2 Every second</p>
           <button class="buy2">Buy</button>
         </div>
@@ -145,7 +173,7 @@
           <button class="colorBtn">
             <p class="plusFive">+5</p>
           </button>
-          <p>1000 coins</p>
+          <p>5000 coins</p>
           <p>+5 Every second</p>
           <button class="buy5">Buy</button>
         </div>
@@ -153,7 +181,7 @@
           <button class="colorBtn">
             <p class="plusTen">+10</p>
           </button>
-          <p>2000 coins</p>
+          <p>10000 coins</p>
           <p>+10 Every second</p>
           <button class="buy10">Buy</button>
         </div>
@@ -161,20 +189,20 @@
 
       <div class="manualDiv upgradeMainChoiceDiv">
         <div class="multiplierDiv">
-          <button class="colorBtn">x2</button>
-          <p>1000 coins</p>
+          <button class="colorBtn">+3 per click</button>
+          <p>500 coins</p>
           <p>Adds two clicks</p>
           <button class="mbuy2">buy</button>
         </div>
         <div class="multiplierDiv">
-          <button class="colorBtn">x5</button>
+          <button class="colorBtn">+6 per click</button>
           <p>2000 coins</p>
           <p>Adds 5 clicks</p>
           <button class="mbuy5">buy</button>
         </div>
         <div class="multiplierDiv">
-          <button class="colorBtn">x10</button>
-          <p>5000 coins</p>
+          <button class="colorBtn">+11 per click</button>
+          <p>15000 coins</p>
           <p>Adds 10 clicks</p>
           <button class="mbuy10">buy</button>
         </div>
@@ -209,37 +237,9 @@
         <button class="cuzCancelBtn">X</button>
       </div>
     </div>
-
-    <div class="settingsDiv">
-      <div class="setBtns">
-        <p>sound button coming soon:</p>
-        <button class="soundBtn">sound</button>
-        <p>this button going soon:</p>
-        <button class="ntgBtn">The Infamous Nothing Btn</button>
-        <p>save your progress or else you wasted 3 mins for no reason</p>
-        <div class="save">
-          <p class="saveText">Update & Save</p>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-            class="size-6 checkmark"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"
-            />
-          </svg>
-        </div>
-      </div>
-      <div class="mainMenuBtn">Back to Main Menu</div>
-      <button class="setCancelBtn">X</button>
-    </div>
   </body>
   <audio preload="auto" class="hoverBtn" src="audio/hoverBtn.wav"></audio>
+  <audio preload="auto" class="saveAudio" src="audio/saveBtn.wav"></audio>
   <audio src="audio/clickBtn.wav"></audio>
   <script src="js/home.js"></script>
 </html>

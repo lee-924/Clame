@@ -6,6 +6,7 @@ const profileSchema = new mongoose.Schema(
         password: {type:String, required: true},
         coins: {type:Number},
         ballColor: {type:String},
+        highScore: {type:Number},
         autoUpgrade: [{
             levelOne: Boolean,
             levelTwo: Boolean,
