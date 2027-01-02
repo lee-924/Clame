@@ -4,6 +4,7 @@ const profileSchema = new mongoose.Schema(
     {
         name: {type: String, required: true},
         password: {type:String, required: true},
+        status: {type:Boolean},
         coins: {type:Number},
         ballColor: {type:String},
         highScore: {type:Number},

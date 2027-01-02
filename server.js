@@ -44,6 +44,10 @@ app.get('/leaderboard', (req,res) => {
 
 })
 
+app.get('/updates', (req,res) => {
+    res.sendFile(path.join(__dirname, 'updates.html'))
+})
+
 
 app.get('/get/leaderboard', async (req,res) => {
     try{

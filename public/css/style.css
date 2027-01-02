@@ -191,6 +191,30 @@ footer {
 
 }
 
+.updBtn {
+    display: none;
+    height: 20px;
+    width: 90%;
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translate(-50%,0);
+    color:white;
+    border: 1px solid white;
+    background-color: black;
+    margin:2px;
+    border-radius: 5px;
+    transition: border-radius 1s ease;
+
+}
+
+.updBtn:hover {
+    cursor: pointer;
+    color:lime;
+    border: 1px solid lime;
+    border-radius: 50px;
+}
+
 .preYap {
     text-align: left;
     text-wrap: inherit;
