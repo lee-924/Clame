@@ -46,7 +46,7 @@ async function addProfile(name,password) {
     const res = await fetch("/api/profile", {
         method: "POST",
         headers: { "Content-Type":"application/json"},
-        body: JSON.stringify({name,password,coins,ballColor,highScore,autoUpgrade,manualUpgrade})
+        body: JSON.stringify({name,password,status,coins,ballColor,highScore,autoUpgrade,manualUpgrade})
     })
     const created = await res.json()
     return created
@@ -207,16 +207,23 @@ let updateBtn = document.querySelector('.updateBtn')
 let updateVersion = document.querySelector('.updateVersion')
 let updYap = document.querySelector('.updYap')
 let updateSvg = document.querySelector('.updateSvg')
+let updBtn = document.querySelector('.updBtn')
 
 updateBtn.addEventListener('mouseenter', () => {
         updateSvg.style.transform = 'rotate(180deg)'
+        updBtn.style.display = 'block'
 
 
 })
 
 updateBtn.addEventListener('mouseleave', () => {
     updateSvg.style.transform = 'rotate(-180deg)'
+    updBtn.style.display = 'none'
 
+})
+
+updBtn.addEventListener('click', () => {
+    window.location.href = '/updates'
 })
 
 let feedbackBtn = document.querySelector('.feedbackBtn')

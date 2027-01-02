@@ -1,0 +1,74 @@
+* {
+    padding: 0px;
+    margin: 0px;
+    color:white;
+    font-family: monospace;
+}
+
+body {
+    background-color: rgb(62, 1, 1);
+    overflow-y: scroll;
+}
+
+header {
+    height: 20vh;
+    width: 98vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.backHomeBtn, .returnBtn {
+    height: 40px;
+    width: 40px;
+    border:1px solid white;
+    border-radius: 50px;
+    position: fixed;
+    top: 10px;
+    background-color: rgb(97, 5, 5);
+
+}
+
+.backHomeBtn{
+    left: 10px;
+}
+
+.returnBtn {
+    right: 10px;
+}
+
+.backHomeBtn:hover, .returnBtn:hover {
+    cursor:pointer;
+    background-color: black;
+}
+
+.homeSvg, .returnSvg {
+    height: 30px;
+    width: 30px;
+    color: white;
+}
+
+
+main {
+    padding-top: 20px;
+    height: auto;
+    width: 98vw;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+table{
+    border: 1px solid white;
+}
+
+th {
+    text-align: center;
+}
+td:first-child {
+    text-align: center;
+}
+th, td {
+    border: 1px solid white;
+    padding: 2px;
+}

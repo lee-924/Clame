@@ -1,9 +1,29 @@
+let vers = '1.0.3'
+let stat = localStorage.getItem('status')
+let noti = document.querySelector('.noti')
+
+if (stat===vers) {
+    noti.style.display = 'none'
+}
+else {
+    noti.style.display = 'block'
+}
+
 let acc = localStorage.getItem('acc')
+
+if (acc===null) {
+        console.log(acc)
+        setTimeout(() => {
+            window.location.href = '/'
+        },500)
+    }
+
 
 let userName = document.querySelector('.userName')
 userName.innerHTML = acc
 
 async function data(acc) {
+
     try{
         let res = await fetch(`/api/data?name=${acc}`)
         let person = await res.json()
@@ -53,7 +73,6 @@ async function data(acc) {
         if (person.coins) {
             count.innerHTML = person.coins
             coin.innerHTML = "clicks: "+ person.coins
-            console.log(person.ballColor)
             clickObj.style.backgroundColor = person.ballColor
 
         }
@@ -103,7 +122,6 @@ async function autoSave() {
     else {
         b = clickCount()
     }
-    console.log(b)
     await fetch('/post/autoSave', {
         method: 'POST',
         headers: {"Content-Type":"application/json"},
@@ -299,6 +317,8 @@ homeBtnDiv.addEventListener('click', () => {
 let upgradesDiv = document.querySelector('.upgradesDiv')
 let upgCancelBtn = document.querySelector('.upgCancelBtn')
 
+let buySound = document.querySelector('.buySound')
+
 upgradeBtnDiv.addEventListener('click', () => {
     upgradesDiv.style.display = 'block'
 })
@@ -338,6 +358,8 @@ colorDiv.forEach((btn) => {
             customizesDiv.style.display = 'none'
             autoSave()
             noOfClicks(500,false)
+            buySound.currentTime = 0
+            buySound.play()
         } 
             else {
                 const orangeBtn = btn.querySelector('.og')
@@ -358,6 +380,8 @@ colorDiv.forEach((btn) => {
                     customizesDiv.style.display = 'none'
                     noOfClicks(1000,false)
                     autoSave()
+                    buySound.currentTime = 0
+                    buySound.play()
                 }
                 else {
                     const limeBtn = btn.querySelector('.lm')
@@ -378,6 +402,8 @@ colorDiv.forEach((btn) => {
                     noOfClicks(10000,false)
                 customizesDiv.style.display = 'none'
                 autoSave()
+                buySound.currentTime = 0
+                buySound.play()
             }
             else {
                 const magentaBtn = btn.querySelector('.mt')
@@ -399,6 +425,8 @@ colorDiv.forEach((btn) => {
                 customizesDiv.style.display = 'none'
                 noOfClicks(5000,false)
                 autoSave()
+                buySound.currentTime = 0
+                buySound.play()
             }
             else {
                 const blueBtn = btn.querySelector('.bl')
@@ -516,6 +544,8 @@ buy2.addEventListener('click', () => {
         noOfClicks(1000,false)  // +1 counter
         buy2upg(true)
         upgradeBuy('auto','One')
+        buySound.currentTime = 0
+        buySound.play()
     }
     else {
         buy2.style.backgroundColor = 'red'
@@ -540,6 +570,8 @@ buy5.addEventListener('click', () => {
         noOfClicks(5000,false)  // +1 counter
         buy5upg(true)
         upgradeBuy('auto','Two')
+        buySound.currentTime = 0
+        buySound.play()
     }
     else {
         buy5.style.backgroundColor = 'red'
@@ -564,6 +596,8 @@ buy10.addEventListener('click', () => {
         noOfClicks(10000,false)  // +1 counter
         buy10upg(true)
         upgradeBuy('auto','Three')
+        buySound.currentTime = 0
+        buySound.play()
     }
     else {
         buy10.style.backgroundColor = 'red'
@@ -591,9 +625,12 @@ mbuy2.addEventListener('click', () => {
         centralCount(500,false) 
         noOfClicks(500,false) 
         upgradeBuy('manual','One')
+        
 
         setTimeout(() => {
             window.location.reload()
+            buySound.currentTime = 0
+            buySound.play()
         },500)
         
 
@@ -614,8 +651,10 @@ mbuy5.addEventListener('click', () => {
         upgradeBuy('manual','Two')
         setTimeout(() => {
             window.location.reload()
+            buySound.currentTime = 0
+            buySound.play()
         },500)
-        
+
 
     }
 })
@@ -632,9 +671,33 @@ mbuy10.addEventListener('click', () => {
         upgradeBuy('manual','Three')
         setTimeout(() => {
             window.location.reload()
+            buySound.currentTime = 0
+            buySound.play()
         },500)
 
     }
+})
+
+let newBtn = document.querySelector('.newBtn')
+let newDiv = document.querySelector('.newDiv')
+let okay = document.querySelector('.okay')
+let newPage = document.querySelector('.newPage')
+
+
+newBtn.addEventListener('click', () => {
+    newDiv.style.display = 'block'
+})
+
+okay.addEventListener('click', () => {
+    newDiv.style.display = 'none'
+    localStorage.setItem('status', `${vers}`)
+    noti.style.display = 'none'
+
+})
+newPage.addEventListener('click', () => {
+    newDiv.style.display = 'none'
+    window.location.href = '/updates'
+
 })
 
 
